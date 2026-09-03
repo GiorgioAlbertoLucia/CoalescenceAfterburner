@@ -39,7 +39,7 @@ public:
 
 protected:
     constexpr static double fMassNucleon = 0.9382720813; // [GeV/c^2] nucleon mass
-    constexpr static double fYMax = 1.0; //1.5; // half-width of the flat rapidity window for momentum sampling
+    constexpr static double fYMax = 1.5; // half-width of the flat rapidity window for momentum sampling
     double fMass = 0.0; // mass of the nucleus (to be set in derived classes)
 
     Config          fConfig;
