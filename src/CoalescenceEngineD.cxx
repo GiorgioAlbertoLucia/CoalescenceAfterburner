@@ -165,8 +165,10 @@ void CoalescenceEngineD::runEventAfterburner(Event& event, BookKeeping& bookKeep
             std::vector<Particle> boostedNucleons = CMFrameBooster::boostParticles(nucleons);
             std::vector<Particle> jacobiNucleons = jacobiTransform.transform(boostedNucleons);
             Particle relativeParticle;
-            relativeParticle.mom = boostedNucleons[0].mom - boostedNucleons[1].mom;
-            relativeParticle.pos = 0.5 * (boostedNucleons[0].pos - boostedNucleons[1].pos);
+            //relativeParticle.mom = boostedNucleons[0].mom - boostedNucleons[1].mom;
+            //relativeParticle.pos = 0.5 * (boostedNucleons[0].pos - boostedNucleons[1].pos);
+            relativeParticle.mom = 0.5 * (boostedNucleons[0].mom - boostedNucleons[1].mom);
+            relativeParticle.pos = (boostedNucleons[0].pos - boostedNucleons[1].pos);
             
             // Evaluate A-body Wigner density
             /// double D = 1.;
