@@ -68,7 +68,7 @@ def compare_nuclear_spectra(hepdata_file, coalescence_file, graph_name, coalesce
     hframe = c1.DrawFrame(h_hepdata.GetXaxis().GetXmin(), 0, h_hepdata.GetXaxis().GetXmax(), 
                           1.5 * max(h_hepdata.GetMaximum(), h_coalescence.GetMaximum()),
                           "Comparison of nuclear spectra; #it{{p}}_{{T}} (GeV/#it{{c}});"
-                           "1/#it{{N}}_{{events}} d^{{2}}#it{a{N}}/d#it{{p}}_{{T}}d#it{{y}}")
+                           "1/#it{{N}}_{{events}} d^{{2}}#it{{N}}/d#it{{p}}_{{T}}d#it{{y}}")
     h_hepdata.Draw("E SAME")
     
     set_root_object(h_coalescence, marker_style=21, marker_color=get_color(1), line_color=get_color(1))
@@ -138,7 +138,7 @@ if __name__ == "__main__":
                             output_file, nucleus_name="deuteron_gaus")
     
     # protons
-    HEPDATA_FILE_P       = "/home/galucia/CoalescenceAfterburner/input/HEPData-p-spectra-PbPb-5p02-GeV.root"
+    HEPDATA_FILE_P       = "/home/galucia/CoalescenceAfterburner/input/HEPData-p-spectra-PbPb-5p02-TeV.root"
     HEPDATA_GRAPH_PATH_P = "Table 5/Graph1D_y1" # note: this is 0-5%
     HIST_NAME_p          = "hPtProtonOneRapidityUnit_0"
     

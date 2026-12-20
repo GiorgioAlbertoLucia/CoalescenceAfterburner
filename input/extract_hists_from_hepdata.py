@@ -6,8 +6,8 @@ ROOT.gROOT.SetBatch(True)
 
 
 # ── file paths ────────────────────────────────────────────────────────────────
-HE3_FILE      = "HEPData-He3-spectra-PbPb-5p02-GeV.root"
-PROTON_FILE   = "HEPData-p-spectra-PbPb-5p02-GeV.root"
+HE3_FILE      = "HEPData-He3-spectra-PbPb-5p02-TeV.root"
+PROTON_FILE   = "HEPData-p-spectra-PbPb-5p02-TeV.root"
 THERMAL_MACRO = "../include/ThermalModels.h"    # your AliPWGFunc-style blast-wave fitter
 
 MASS_PROTON = 0.9382720813  # GeV/c^2

@@ -25,20 +25,22 @@
 namespace Source {
 
     enum class CentralityClass {
-        PbPb502_0_10 = 0,
-        PbPb502_10_30,
-        PbPb502_30_50,
+        PbPb5p02_0_10 = 0,
+        PbPb5p02_10_30,
+        PbPb5p02_30_50,
+        pp13p6_MB,
         AllCentralities
     };
 
-    inline constexpr std::array<std::array<float, 3>, 3> parameters = {{
+    inline constexpr std::array<std::array<float, 3>, 4> parameters = {{
         {{3.59f, 2.78f, -1.91f}},
         {{3.38f, 2.21f, -3.16f}},
-        {{2.50f, 1.28f, -2.13f}}
+        {{2.50f, 1.28f, -2.13f}},
+        {{0.458f, 0.672f, -1.364f}} // https://arxiv.org/pdf/2606.28098 the paper writes them as [1] * mT^[2] + [0]
     }};
 
     inline float getR(const std::array<float, 3>& params, float mT) {
-        return params[0] * std::pow(mT, params[1]) * std::exp(params[2] * mT);
+        return params[0] + params[1] * std::pow(mT, params[2]);
     }
     inline float getR(CentralityClass centrality, float mT) {
         if (centrality == CentralityClass::AllCentralities) {
@@ -57,8 +59,12 @@ public:
      * @param nominalRadius The nominal radius of the Gaussian source [fm]
      * @param seed The random seed for the internal RNG
      */
-    explicit PositionSampler(const double nominalRadius, unsigned int seed = 42)
+    explicit PositionSampler(const double nominalRadius, const bool useMt = false, 
+        const Source::CentralityClass centrality = Source::CentralityClass::AllCentralities, 
+        const unsigned int seed = 42)
         : fNominalRadius(nominalRadius)
+        , fUseMt(useMt)
+        , fCentrality(centrality)
         , fRng(seed)
     {}
 
@@ -68,34 +74,35 @@ public:
      * @param useMt If true, the source size will be scaled with the particle's transverse mass (mT)
      *               using the ALICE Run 2 parameterization. If false, the nominal radius will be used.
      *               Default is false.
+     * @param centrality The centrality class for the event
      * @return void (the particle's position is modified in place)
      */
-    void sample(Particle& particle, const bool useMt = false) const {
+    void sample(Particle& particle) const {
         double r0 = fNominalRadius;
-        if (useMt) {
+        if (fUseMt) {
             const double mT = particle.mom.Mt();
-            r0 = Source::getR(Source::CentralityClass::AllCentralities, mT);
+            r0 = Source::getR(fCentrality, mT);
         }
         particle.pos = samplePosition(r0);
     }
 
-    Particle sample(const bool useMt = false) const {
+    Particle sample() const {
         Particle p;
-        sample(p, useMt);
+        sample(p);
         return p;
     }
 
-    void sampleN(std::vector<Particle>& particles, const bool useMt = false) const {
+    void sampleN(std::vector<Particle>& particles) const {
         for (auto& p : particles) {
-            sample(p, useMt);
+            sample(p);
         }
     }
 
-    std::vector<Particle> sampleN(int n, const bool useMt = false) const {
+    std::vector<Particle> sampleN(int n) const {
         std::vector<Particle> particles;
         particles.reserve(n);
         for (int i = 0; i < n; ++i) {
-            particles.push_back(sample(useMt));
+            particles.push_back(sample());
         }
         return particles;
     }
@@ -121,7 +128,9 @@ public:
     double getNominalRadius() const { return fNominalRadius; }
 
 private:
-    double fNominalRadius; 
+    double fNominalRadius;
+    bool fUseMt;
+    Source::CentralityClass fCentrality;
     mutable TRandom3  fRng;
 };
 

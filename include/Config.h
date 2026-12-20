@@ -5,6 +5,8 @@
 #include <stdexcept>
 #include <yaml-cpp/yaml.h>
 
+#include "PositionSampler.h"
+
 struct Config {
 
     std::string nucleusName;
@@ -19,6 +21,8 @@ struct Config {
 
     std::string wignerHistFile{};   // if non-empty, use HistogramWigner instead of GaussianWigner
     std::string wignerHistName{};
+
+    Source::CentralityClass centrality = Source::CentralityClass::AllCentralities;
 
     void loadFromFile(const std::string& filename) {
         YAML::Node config = YAML::LoadFile(filename);
@@ -44,6 +48,13 @@ struct Config {
         if (config["wignerHistFile"]) {
             wignerHistFile = config["wignerHistFile"].as<std::string>();
             wignerHistName = config["wignerHistName"].as<std::string>();
+        }
+        if (config["centrality"]) {
+            const int _centrality = config["centrality"].as<int>();
+            if (_centrality < 0 || _centrality > static_cast<int>(Source::CentralityClass::AllCentralities)) {
+                throw std::invalid_argument("Config: invalid centrality value in " + filename);
+            }
+            centrality = static_cast<Source::CentralityClass>(_centrality);
         }
     }
 

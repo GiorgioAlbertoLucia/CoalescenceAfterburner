@@ -16,10 +16,10 @@ public:
     void workerRun(long long evStart, long long evEnd, int threadId, TH1D* hPtNucleonClone,
                    std::pair<float, float>& threadResult, std::vector<double>& threadYields, 
                    const WignerDensity* wigner, BookKeeping& bookKeeping) const override;
-    void workerRunSource(long long evStart, long long evEnd, int threadId, TH1D* hPtNucleonClone,
-                        const WignerDensity* wigner, BookKeeping& bookKeeping) const override { throw std::runtime_error("workerRunSource is not implemented for CoalescenceEngineHe4"); };
+    void workerRunSource(long long /*evStart*/, long long /*evEnd*/, int /*threadId*/, TH1D* /*hPtNucleonClone*/,
+                        const WignerDensity* /*wigner*/, BookKeeping& /*bookKeeping*/) const override { throw std::runtime_error("workerRunSource is not implemented for CoalescenceEngineHe4"); };
     double runEvent(Event& event, BookKeeping& bookKeeping, JacobiTransform& jacobiTransform, const WignerDensity* wigner) const override;
-    void runEventAfterburner(Event& event, BookKeeping& bookKeeping, JacobiTransform& jacobiTransform, const WignerDensity* wigner, TRandom3& random) const override {
+    void runEventAfterburner(Event& /*event*/, BookKeeping& /*bookKeeping*/, JacobiTransform& /*jacobiTransform*/, const WignerDensity* /*wigner*/, TRandom3& /*random*/) const override {
         throw std::runtime_error("runEventAfterburner is not implemented for CoalescenceEngineHe4");
     }
 

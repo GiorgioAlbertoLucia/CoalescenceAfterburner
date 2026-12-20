@@ -188,9 +188,12 @@ void CoalescenceEngine::generateEvent(Event& event, PositionSampler& positionSam
     const int nProtons = static_cast<int>(random.Poisson(fAverageNucleons));
     const int nNeutrons = static_cast<int>(random.Poisson(fAverageNucleons));
 
+    event.protonUsed.resize(nProtons, false);
+    event.neutronUsed.resize(nNeutrons, false);
+
     event.protons = momentumSampler.sampleN(nProtons);
     event.neutrons = momentumSampler.sampleN(nNeutrons);
 
     positionSampler.sampleN(event.protons);
-    positionSampler.sampleN(event.neutrons); 
+    positionSampler.sampleN(event.neutrons);
 }

@@ -6,7 +6,8 @@ void CoalescenceEngineHe3::workerRun(long long evStart, long long evEnd, int thr
                                      const WignerDensity* wigner, BookKeeping& bookKeeping) const {
 
     bookKeeping.init(threadId);
-    PositionSampler positionSampler(fConfig.sourceRadius, fConfig.randomSeed + 1 * threadId);
+    const bool useMt = fConfig.centrality != Source::CentralityClass::AllCentralities;
+    PositionSampler positionSampler(fConfig.sourceRadius, useMt, fConfig.centrality, fConfig.randomSeed + 1 * threadId);
     MomentumSampler momentumSampler(fMassNucleon, hPtNucleonClone, fYMax, fConfig.randomSeed + 2 * threadId);
     TRandom3 random(fConfig.randomSeed + 3 * threadId);
     JacobiTransform jacobiTransform(fA);
@@ -36,9 +37,10 @@ void CoalescenceEngineHe3::workerRun(long long evStart, long long evEnd, int thr
 
 void CoalescenceEngineHe3::workerRunSource(long long evStart, long long evEnd, int threadId, TH1D* hPtNucleonClone,
                                      const WignerDensity* wigner, BookKeeping& bookKeeping) const {
-
+                                         
     bookKeeping.init(threadId);
-    PositionSampler positionSampler(fConfig.sourceRadius, fConfig.randomSeed + 1 * threadId);
+    const bool useMt = fConfig.centrality != Source::CentralityClass::AllCentralities;
+    PositionSampler positionSampler(fConfig.sourceRadius, useMt, fConfig.centrality, fConfig.randomSeed + 1 * threadId);
     MomentumSampler momentumSampler(fMassNucleon, hPtNucleonClone, fYMax, fConfig.randomSeed + 2 * threadId);
     TRandom3 random(fConfig.randomSeed + 3 * threadId);
     JacobiTransform jacobiTransform(fA);

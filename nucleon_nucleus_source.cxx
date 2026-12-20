@@ -37,20 +37,27 @@ int main(int argc, char** argv) {
     Config config = {
         .nucleusName = "D",
         .sourceRadius = 6.02,   // fm
-        .inputPtHistogramFile = "../input/spectra_0_10_blastwave.root",
+        //.sourceRadius = 0.948,   // fm, pp MB
+        //.inputPtHistogramFile = "../input/spectra_0_10_blastwave.root",
+        .inputPtHistogramFile = "../input/spectra_PbPb_pp.root",
         .inputPtHistogramName = "hProton_0_10",
+        //.inputPtHistogramName = "hProton_pp",
         //.outputFile = "../output/output_d.root",
-        .outputFile = "../output/output_d_av18_Rp_6p02_fm_differentYmaxNucleons.root",
+        .outputFile = "../output/output_d_av18_Rp_6p02_fm.root",
+        //.outputFile = "../output/output_d_av18_Rp_0p948_fm.root",
         //.outputFile = "../output/output_d_chieft_Rp_6p02_fm.root",
         //.outputFile = "../output/output_d_gaus_Rp_6p02_fm.root",
-        .nEvents = 100000,
+        .nEvents = 100000,    // for PbPb
+        //.nEvents = 100000000,   // for pp
         //.nEvents = 1,
         .nThreads = 20,
         //.nThreads = 1,
         .randomSeed = 42,
         .wignerHistFile = "../input/Deuteron.root",
-        .wignerHistName = "W:AV18"
+        .wignerHistName = "W:AV18",
         //.wignerHistName = "W:ChiEFT"
+        //.centrality = Source::CentralityClass::pp13p6_MB
+        .centrality = Source::CentralityClass::PbPb5p02_0_10
     };
 
     std::cout << "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
